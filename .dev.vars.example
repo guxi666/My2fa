@@ -1,0 +1,10 @@
+# Local development secrets for `wrangler dev`
+# Copy this file to `.dev.vars` (which is gitignored) and fill in strong random values.
+# For production, NEVER commit secrets; set them with `wrangler secret put <NAME>`.
+
+ADMIN_USERNAME=admin
+ADMIN_PASSWORD=change-me-to-a-strong-password-16+chars
+# Generate with: node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+ENCRYPTION_KEY=replace-with-32-byte-base64-random-key
+SESSION_SECRET=replace-with-another-32-byte-base64-random-key
+SESSION_TTL_HOURS=24

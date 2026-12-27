@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --bg: #d4e0e7;
+    --text: #0f2744;
+    --muted: #4f6483;
+    --primary: #4f82ff;
+    --primary-light: #6ea2ff;
+    --line: rgba(152, 176, 205, 0.48);
+  }
+
+  body {
+    margin: 0;
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Display",
+      "SF Pro Text",
+      "Noto Sans SC",
+      "PingFang SC",
+      "Microsoft YaHei",
+      sans-serif;
+    background-color: #d4e0e7;
+    color: #0f2744;
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-code {
+  font-family:
+    "SF Mono",
+    "JetBrains Mono",
+    ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    Monaco,
+    Consolas,
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Blog-inspired alpine frosted mist backdrop (works smoothly offline & online) */
+.apple-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 85% 65% at 14% 8%, rgba(255, 255, 255, 0.88), transparent 62%),
+    radial-gradient(ellipse 65% 55% at 88% 12%, rgba(157, 202, 255, 0.58), transparent 60%),
+    radial-gradient(ellipse 75% 60% at 74% 88%, rgba(183, 214, 245, 0.62), transparent 62%),
+    radial-gradient(ellipse 60% 50% at 18% 85%, rgba(213, 232, 248, 0.72), transparent 58%),
+    linear-gradient(160deg, #e7f1f8 0%, #d4e0e7 48%, #c6d7e6 100%);
+}
+
+.apple-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom, rgba(221, 233, 243, 0.28), rgba(212, 224, 231, 0.88)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 700' preserveAspectRatio='none'%3E%3Cpath fill='%238fb3d9' fill-opacity='0.18' d='M0,460 L210,310 L420,415 L690,220 L970,385 L1210,255 L1440,390 L1440,700 L0,700 Z'/%3E%3Cpath fill='%236c97c7' fill-opacity='0.14' d='M0,540 L290,390 L560,485 L840,320 L1140,460 L1440,340 L1440,700 L0,700 Z'/%3E%3Cpath fill='%23ffffff' fill-opacity='0.32' d='M0,610 L360,515 L720,575 L1080,490 L1440,565 L1440,700 L0,700 Z'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-position: bottom center;
+  pointer-events: none;
+}
+
+/* Apple Frosted Glass surfaces */
+.glass-topbar {
+  background: rgba(236, 245, 253, 0.74);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 28px rgba(20, 45, 90, 0.08);
+}
+
+.glass-sidebar {
+  background: rgba(242, 248, 255, 0.68);
+  backdrop-filter: blur(24px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border-right: 1px solid rgba(255, 255, 255, 0.76);
+  box-shadow: 8px 0 30px rgba(20, 45, 90, 0.06);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 10px 30px rgba(25, 53, 100, 0.09),
+    0 1px 2px rgba(25, 53, 100, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow:
+    0 16px 38px rgba(25, 53, 100, 0.14),
+    0 2px 6px rgba(25, 53, 100, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+}
+
+.glass-card-selected {
+  background: rgba(235, 244, 255, 0.9);
+  border: 1px solid rgba(79, 130, 255, 0.7);
+  box-shadow:
+    0 14px 34px rgba(79, 130, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.glass-modal {
+  background: rgba(247, 251, 255, 0.88);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 26px 70px rgba(15, 39, 68, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98);
+}
+
+.glass-subpanel {
+  background: rgba(235, 244, 255, 0.65);
+  border: 1px solid rgba(173, 196, 224, 0.52);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(152, 176, 205, 0.52);
+  color: #0f2744;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.glass-input::placeholder {
+  color: #7c93b0;
+}
+
+.glass-input:focus {
+  outline: none;
+  background: rgba(255, 255, 255, 0.98);
+  border-color: #4f82ff;
+  box-shadow: 0 0 0 3px rgba(79, 130, 255, 0.16);
+}
+
+.apple-btn-primary {
+  background: linear-gradient(135deg, #4f82ff, #6ea2ff);
+  color: #ffffff;
+  box-shadow:
+    0 8px 20px rgba(79, 130, 255, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+}
+
+.apple-btn-primary:hover {
+  filter: brightness(1.04);
+  box-shadow:
+    0 10px 24px rgba(79, 130, 255, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.apple-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.apple-btn-secondary {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(152, 176, 205, 0.52);
+  color: #244775;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.apple-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.96);
+  border-color: rgba(79, 130, 255, 0.45);
+}
+
+/* Custom subtle light scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 100, 131, 0.24);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 100, 131, 0.42);
+}
